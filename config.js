@@ -6,8 +6,8 @@ window.CONFIG = {
   requests: {
     melbournelib: 'https://librarysearch.melbourne.vic.gov.au/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/FAQ?HOMEPRMS=FAQPARAMS',
   },
-  // Libraries shown until the user changes the list. "spydus:<host>" is a Spydus catalogue,
-  // anything else is a Libby short name.
+  // Display names for known libraries. The list itself starts empty. "spydus:<host>" is a Spydus
+  // catalogue, anything else is a Libby short name.
   libraries: {
     melbournelib: 'Melbourne',
     'spydus:librarysearch.melbourne.vic.gov.au': 'Melbourne',

@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const STORE = 'bookfinder.libraries';
-let libraries = JSON.parse(localStorage.getItem(STORE)) || Object.keys(CONFIG.libraries);
+let libraries = JSON.parse(localStorage.getItem(STORE)) || [];
 let books = [];
 let request = 0;
 
