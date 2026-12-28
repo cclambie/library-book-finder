@@ -1,0 +1,21 @@
+:root { color-scheme: light dark; --accent: #1f5c4a; }
+body { font: 16px/1.4 system-ui, sans-serif; margin: 0; }
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+form { display: flex; gap: .5rem; }
+input { flex: 1; min-width: 0; font: inherit; padding: .6rem; }
+button, .button { font: inherit; padding: .5rem .8rem; border: 0; border-radius: .4rem; background: var(--accent); color: #fff; text-decoration: none; cursor: pointer; }
+details { margin: 1rem 0; }
+ul { list-style: none; padding: 0; }
+#libraries li { display: flex; justify-content: space-between; align-items: center; margin: .25rem 0; }
+#results li { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+#results img, .nocover { width: 5rem; height: 7.5rem; object-fit: cover; flex: none; background: #8884; border-radius: .2rem; }
+#results h2 { font-size: 1.05rem; margin: 0; }
+#results p { margin: .25rem 0 .5rem; opacity: .75; }
+.actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.button.yes, #key .yes { background: #1d7a35; color: #fff; }
+.button.ask, #key .ask { background: #f2c230; color: #222; }
+.button.no, #key .no { background: #b3261e; color: #fff; }
+.button.unknown, #key .unknown { background: #666; color: #fff; }
+#key { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .8rem; }
+#key li { padding: .15rem .5rem; border-radius: .3rem; }
+.hint, footer { font-size: .85rem; opacity: .75; }

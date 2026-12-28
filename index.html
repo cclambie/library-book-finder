@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Finder</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <meta name="theme-color" content="#1f5c4a">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Book Finder</h1>
+    <form id="search" role="search">
+      <input id="query" type="search" placeholder="Title, author or ISBN" aria-label="Title, author or ISBN" required>
+      <button>Search</button>
+    </form>
+    <details>
+      <summary>My libraries</summary>
+      <p class="hint">Paste your library's Libby address, or its catalogue address (Spydus or BiblioCommons).</p>
+      <form id="add-library">
+        <input id="library" placeholder="Library address" aria-label="Library address" autocapitalize="off">
+        <button>Add</button>
+      </form>
+      <p id="library-error" class="hint" role="alert"></p>
+      <ul id="libraries"></ul>
+    </details>
+    <p id="status" role="status"></p>
+    <ul id="key" aria-label="Colour key">
+      <li class="yes">In the library</li>
+      <li class="ask">Not found, can request</li>
+      <li class="no">Not found</li>
+      <li class="unknown">Not checked, tap to search</li>
+    </ul>
+    <ul id="results"></ul>
+    <footer>
+      <p>As an Amazon Associate I earn from qualifying purchases.</p>
+      <p>Book data from <a href="https://openlibrary.org">Open Library</a>.</p>
+    </footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="links.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
