@@ -79,6 +79,7 @@ function renderLibraries() {
 function saveLibraries(next) {
   libraries = next;
   localStorage.setItem(STORE, JSON.stringify(libraries));
+  $('library-error').textContent = '';
   renderLibraries();
   renderBooks();
 }
@@ -144,6 +145,25 @@ $('add-library').addEventListener('submit', (event) => {
   if (!key) return;
   $('library').value = '';
   if (!libraries.includes(key)) saveLibraries([...libraries, key]);
+});
+
+$('export').addEventListener('click', () => {
+  const file = new Blob([JSON.stringify(libraries, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(file);
+  el('a', { href: url, download: 'book-finder-libraries.json' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('import').addEventListener('click', () => $('import-file').click());
+
+// Importing replaces the current list.
+$('import-file').addEventListener('change', async () => {
+  const file = $('import-file').files[0];
+  if (!file) return;
+  const list = Links.parseLibraries(await file.text());
+  $('import-file').value = '';
+  if (list) saveLibraries(list);
+  else $('library-error').textContent = 'That isn’t a Book Finder library file.';
 });
 
 renderLibraries();

@@ -38,6 +38,15 @@
     return /^[a-z0-9-]+$/.test(s) ? s : null;
   }
 
+  // A saved or imported list of library keys, or null if the text isn't one.
+  function parseLibraries(text) {
+    let list;
+    try { list = JSON.parse(text); } catch { return null; }
+    const key = /^(spydus:[a-z0-9.-]+|(catalog:)?[a-z0-9-]+)$/;
+    if (!Array.isArray(list) || !list.every((k) => typeof k === 'string' && key.test(k))) return null;
+    return [...new Set(list)];
+  }
+
   function libraryName(key, names = {}) {
     const [kind, code] = key.includes(':') ? key.split(':') : ['libby', key];
     return `${names[key] || code} ${kind === 'libby' ? 'Libby' : 'catalogue'}`;
@@ -82,7 +91,7 @@
     return owned.some((item) => item.isAvailable) ? 'available' : 'waitlist';
   }
 
-  const api = { availabilityUrl, availability, isbnOf, searchUrl, amazonUrl, libraryKey, libbyUrl, libraryName, libraryLink };
+  const api = { availabilityUrl, availability, isbnOf, searchUrl, amazonUrl, libraryKey, libbyUrl, libraryName, libraryLink, parseLibraries };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Links = api;
 })(this);
